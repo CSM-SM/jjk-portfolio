@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>장재권 · 영업전략 포트폴리오 V2 — JJK STORE</title>
-<meta name="description" content="진열대 위의 모든 상품에는, 입점시킨 사람이 있습니다. 올리브영·H&B·홈쇼핑·Duty-free까지 영업전략 12년 8개월 장재권의 매장.">
+<meta name="description" content="매대에 놓인 상품마다, 그 자리를 만든 사람이 있습니다. 올리브영·H&B·홈쇼핑·Duty-free까지 영업전략 12년 8개월 장재권의 매장.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -217,7 +217,7 @@ footer a{color:#c8ef3a}
   <div class="ov enter">문을 눌러 <b>매장에 입장</b>하세요 ▶</div>
  </div>
  <div class="i-top"><a class="bn" href="./">JJK <b>STORE</b></a><nav><a href="../">V1 · JJK TV</a><a class="on" href="./">V2 · STORE</a><button id="skip">바로 매대로 →</button></nav></div>
- <div class="i-copy"><div class="ey">JJK STORE · SALES STRATEGY 12Y 8M</div><h1>진열대 위의 모든 상품에는,<br>입점시킨 사람이 있습니다.</h1><p>올리브영 매대에 놓인 상품들. 그 상품을 채널에 올리고, 행사를 짜고, 매출로 만든 영업전략 12년 8개월 장재권의 매장입니다.</p></div>
+ <div class="i-copy"><div class="ey">JJK STORE · SALES STRATEGY 12Y 8M</div><h1>매대에 놓인 상품마다,<br>그 자리를 만든 사람이 있습니다.</h1><p>상품을 채널에 입점시키고, 행사를 기획하고, 매출로 키워 온 영업전략 12년 8개월. 장재권의 매장에 오신 것을 환영합니다.</p></div>
  <div class="flash"></div>
 </div>
 
@@ -278,7 +278,7 @@ function src(p){return p[3]==='cut'?'img/'+p[0]+'.png':'../img/'+p[0]+'.jpg'}
 function pc(v,t){return (v/t*100).toFixed(3)+'%'}
 // ===== build shelf =====
 var ov=document.getElementById('shelfOv'),h='';
-h+='<div class="ov hb"><div class="l">SALES STRATEGY<br>12Y 8M · SINCE 2013</div><div class="c"><b>JJK <em>PICK</em></b><span>장재권이 입점시키고 판매한 상품 진열대</span></div><div class="r">4 BRANDS<br>16 ITEMS</div></div>';
+h+='<div class="ov hb"><div class="l">SALES STRATEGY<br>12Y 8M · SINCE 2013</div><div class="c"><b>JJK <em>PICK</em></b><span>장재권이 입점부터 판매까지 맡았던 상품들</span></div><div class="r">4 BRANDS<br>16 ITEMS</div></div>';
 PR.forEach(function(p,i){var c=CO[p[1]],r=ROW[c.row],k=i%4,x=X0+k*SW;
  var one=p[3]==='cut'?'<img class="pi" style="max-width:'+(100/p[4]-1)+'%" src="'+src(p)+'" alt="'+p[2]+'">':'<div class="box"><s>'+c.n+'</s><img src="'+src(p)+'" alt="'+p[2]+'"><em>'+p[2]+'</em></div>',inner='<div class="fc" style="height:'+(p[5]*100)+'%">'+Array(p[4]+1).join(one)+'</div>';
  h+='<button class="ov slot" data-p="'+i+'" style="left:'+pc(x+18,IW)+';width:'+pc(SW-36,IW)+';top:'+pc(r.y-r.h,IH)+';height:'+pc(r.h,IH)+';transition-delay:'+(c.row*.18+k*.08)+'s" aria-label="'+c.n+' '+p[2]+' 자세히 보기">'+inner+'</button>';
