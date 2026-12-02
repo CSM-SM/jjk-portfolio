@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장재권 · 영업전략 포트폴리오 V2 — JJK STORE</title>
+<meta name="description" content="진열대 위의 모든 상품에는, 입점시킨 사람이 있습니다. 올리브영·H&B·홈쇼핑·Duty-free까지 영업전략 12년 8개월 장재권의 매장.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" as="image" href="front.jpg"><link rel="preload" as="image" href="shelf.jpg">
+<style>
+:root{--lime:#a6d608;--lime2:#c8ef3a;--ink:#17181a;--g:#f4f6f2;--olive:#3f5a12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:#f6f7f4;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+img{display:block}
+/* ===== intro (storefront) ===== */
+#intro{position:fixed;inset:0;z-index:60;background:#0d1014;overflow:hidden;transition:opacity .6s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro::before{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.55) 0,rgba(8,10,12,0) 26%)}#intro.open::before{opacity:0;transition:opacity .4s}
+#intro .stage{position:absolute;container-type:inline-size;transform-origin:50% 66.5%;transition:transform 1.5s cubic-bezier(.55,.05,.75,.2),filter 1.5s}
+#intro .stage>img.bg{width:100%;height:100%}
+#intro.zoom .stage{transform:scale(4.2);filter:brightness(1.25)}
+.ov{position:absolute}
+.sign{left:7.3%;top:24.2%;width:85.5%;height:14.6%;display:flex;align-items:center;justify-content:center;gap:1.3cqw;font:400 calc(4.5cqw*var(--sf,1))/1 'Archivo Black',sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 .6cqw rgba(255,255,255,.55),0 0 2.2cqw rgba(255,255,255,.25)}
+.sign .o{width:calc(4.6cqw*var(--sf,1));height:calc(4.6cqw*var(--sf,1));font-size:calc(1.05cqw*var(--sf,1))!important;border-radius:50%;border:.75cqw solid var(--lime);box-shadow:0 0 1.2cqw rgba(176,230,20,.75),inset 0 0 .8cqw rgba(176,230,20,.6);display:flex;align-items:center;justify-content:center;font:400 1.05cqw/1 'Archivo Black';letter-spacing:0;color:#e9ffb0;text-shadow:none;background:radial-gradient(circle,#24310b 0 55%,#1a2108 100%)}
+.sign small{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:500 calc(.78cqw*max(var(--sf,1),.7))/1 'JetBrains Mono',monospace;letter-spacing:.45em;color:#cfd5c8;text-shadow:none;opacity:.85}
+.leaf{top:45.5%;height:42.1%;overflow:hidden;transition:transform 1.05s cubic-bezier(.6,0,.25,1)}
+.leaf img{position:absolute;max-width:none}
+.leaf.l{left:37.08%;width:13.04%}
+.leaf.r{left:50.12%;width:12.68%}
+.leaf.l img{width:766.97%;height:237.6%;left:-284.4%;top:-108.1%}
+.leaf.r img{width:788.6%;height:237.6%;left:-395.3%;top:-108.1%}
+#intro.open .leaf.l{transform:translateX(-96%)}
+#intro.open .leaf.r{transform:translateX(96%)}
+.inside{left:37.08%;width:25.8%;top:45.5%;height:42.1%;overflow:hidden;background:#f3f5f0}.inside img{position:absolute;max-width:none;width:620.6%;height:380.2%;left:-261%;top:-196.5%;filter:brightness(1.1) saturate(1.05) blur(1.5px)}
+.door-hit{left:36%;width:28%;top:43%;height:45%;border-radius:.6cqw;z-index:3}
+.door-hit::after{content:'';position:absolute;inset:-.3cqw;border:.25cqw solid var(--lime2);border-radius:.8cqw;box-shadow:0 0 2cqw rgba(200,239,58,.6);animation:pul 1.8s ease-in-out infinite}
+#intro.open .door-hit::after{display:none}
+@keyframes pul{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:1;transform:scale(1.015)}}
+.enter{left:50%;top:60%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;background:rgba(15,18,10,.78);color:#fff;border:1px solid rgba(200,239,58,.7);padding:1cqw 1.8cqw;border-radius:99px;font:700 1.15cqw/1 Pretendard;white-space:nowrap;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.35)}
+.enter b{color:var(--lime2)}
+#intro.open .enter{opacity:0;transition:opacity .3s}
+.i-copy{position:absolute;left:4vw;padding:14px 18px 14px 0;top:max(70px,9vh);z-index:5;color:#fff;max-width:min(560px,44vw);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.i-copy .ey{font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.28em;color:var(--lime2)}
+.i-copy h1{font:900 clamp(24px,2.6vw,42px)/1.22 Pretendard;margin-top:12px;letter-spacing:-.02em}
+.i-copy p{font-size:14px;line-height:1.7;color:#dfe3da;margin-top:10px}
+#intro.open .i-copy{opacity:0;transition:opacity .4s}
+.i-top{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;z-index:6;color:#fff}
+.i-top .bn{font:400 18px 'Archivo Black';letter-spacing:.04em;text-decoration:none}.i-top .bn b{color:var(--lime2);font-weight:400}
+.i-top nav{display:flex;gap:6px}
+.i-top nav a,.i-top nav button{font:600 13px Pretendard;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);text-decoration:none;color:#fff}
+.i-top nav .on{background:var(--lime);color:#111;border-color:var(--lime)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .5s;z-index:7}
+#intro.white .flash{opacity:1}
+/* ===== store ===== */
+.tb{position:sticky;top:0;z-index:40;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6e9e1}
+.tb .bn{font:400 18px 'Archivo Black';text-decoration:none;letter-spacing:.04em}.tb .bn b{color:#7aa600;font-weight:400}
+.tb nav{display:flex;gap:4px;align-items:center}
+.tb nav a,.tb nav button{font:600 13px Pretendard;padding:8px 13px;border-radius:99px;text-decoration:none;color:#33362f}
+.tb nav a:hover,.tb nav button:hover{background:#eef3e2}
+.tb nav .on{background:var(--ink);color:#fff}
+.tb .cart{position:relative;background:var(--lime)!important;color:#111!important}
+.tb .cart i{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#111;color:var(--lime2);font:700 11px/18px 'JetBrains Mono';text-align:center;margin-left:6px}
+.tb .cart.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.15)}}
+.aisle{position:relative;background:#eef0ec;padding:0}
+.sc{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+#shelf{position:relative;margin:0 auto;container-type:inline-size}
+#shelf>img.bg{width:100%;height:100%}
+.hb{left:5.1%;width:89.9%;top:7.2%;height:11.6%;display:flex;align-items:center;justify-content:space-between;padding:0 2.2cqw}
+.hb .l{font:700 .78cqw/1.5 'JetBrains Mono',monospace;letter-spacing:.2em;color:#6d7466}
+.hb .c{text-align:center}
+.hb .c b{display:block;font:400 2.5cqw/1 'Archivo Black';letter-spacing:.04em}
+.hb .c b em{font-style:normal;color:#8fbf00}
+.hb .c span{display:block;font:700 1.05cqw/1 Pretendard;color:#3c4136;margin-top:.55cqw;letter-spacing:-.01em}
+.hb .r{font:700 .78cqw/1.5 'JetBrains Mono',monospace;letter-spacing:.2em;color:#6d7466;text-align:right}
+.slot{display:flex;padding:0;align-items:flex-end;justify-content:center;cursor:pointer;z-index:2;transform:translateY(-130%);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.stocked .slot{transform:none;opacity:1}
+.fc{display:flex;align-items:flex-end;justify-content:center;gap:.2cqw;width:100%;transition:transform .25s}.fc .pi{flex:0 1 auto;min-width:0;height:100%;width:auto;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.18)) drop-shadow(0 .1cqw .12cqw rgba(0,0,0,.25));transition:transform .25s}
+.slot:hover .fc,.slot:focus-visible .fc,.slot.hint .fc{transform:translateY(-.55cqw) scale(1.03)}.fc .pi+.pi{filter:brightness(.97) drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.18))}
+.box{position:relative;height:100%;aspect-ratio:.8;flex:0 1 auto;min-width:0;background:#fff;border-radius:.25cqw;box-shadow:0 .5cqw .8cqw rgba(0,0,0,.16),0 .1cqw .15cqw rgba(0,0,0,.22);transition:transform .25s;transform-origin:50% 100%}
+.box img{width:100%;height:100%;object-fit:cover;border-radius:.25cqw}
+.box::after{content:'';position:absolute;top:0;right:-9%;width:9%;height:100%;background:linear-gradient(90deg,#d9dcd5,#b9bcb4);transform:skewY(-28deg);transform-origin:0 0;border-radius:0 .2cqw .2cqw 0}
+.box::before{content:'';position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(0deg,rgba(255,255,255,.95),rgba(255,255,255,.75));z-index:1;border-radius:0 0 .25cqw .25cqw}
+.box em{position:absolute;left:0;right:0;bottom:3%;z-index:2;text-align:center;font:800 .78cqw/1.1 Pretendard;font-style:normal;color:#20231d;padding:0 4%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box s{position:absolute;top:5%;left:6%;z-index:2;text-decoration:none;font:400 .7cqw/1 'Archivo Black';background:#fff;padding:.25cqw .45cqw;border-radius:.2cqw;color:#111}
+.fc .box+.box{filter:brightness(.96)}
+.tag{z-index:3;display:flex;align-items:stretch;background:#fff;border-radius:.2cqw;box-shadow:0 .1cqw .3cqw rgba(0,0,0,.18);cursor:pointer;overflow:hidden;transform:translateX(-50%);white-space:nowrap}
+.tag i{width:.45cqw;background:var(--lime)}
+.tag span{padding:.32cqw .6cqw;font:700 .74cqw/1.15 Pretendard;color:#1c1f19}
+.tag span small{display:block;font:500 .6cqw/1.2 'JetBrains Mono';color:#7b8273;letter-spacing:.04em}
+.tag b{background:#151713;color:var(--lime2);font:700 .66cqw/1 'JetBrains Mono';display:flex;align-items:center;padding:0 .55cqw}
+.tag:hover b{background:#7aa600;color:#fff}
+.wob{z-index:3;transform-origin:50% 0;animation:wob 3.4s ease-in-out infinite;cursor:pointer}
+.wob div{background:var(--lime);color:#121410;border-radius:.4cqw;padding:.55cqw .75cqw;box-shadow:0 .3cqw .7cqw rgba(0,0,0,.2);font:400 1.1cqw/1 'Archivo Black';white-space:nowrap}
+.wob div small{display:block;font:700 .62cqw/1.3 'JetBrains Mono';margin-top:.3cqw;letter-spacing:.02em}
+.wob::before{content:'';position:absolute;left:50%;top:-1cqw;width:.18cqw;height:1cqw;background:#c9ccc4}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hintpill{z-index:4;transform:translate(-50%,-100%);background:#141612;color:#fff;font:700 .95cqw/1 Pretendard;padding:.7cqw 1.1cqw;border-radius:99px;white-space:nowrap;pointer-events:none;animation:hp 1.6s ease-in-out infinite;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.25)}
+.hintpill::after{content:'';position:absolute;left:50%;bottom:-.5cqw;margin-left:-.5cqw;border:.5cqw solid transparent;border-top-color:#141612;border-bottom:0}
+.hintpill b{color:var(--lime2)}
+@keyframes hp{50%{margin-top:-.5cqw}}
+.swipe{display:none;text-align:center;font:700 12px 'JetBrains Mono';letter-spacing:.12em;color:#6d7466;padding:10px 0 0}
+/* sections */
+.w{max-width:1180px;margin:0 auto;padding:0 5vw}
+.sec{padding:84px 0}
+.sec .k{font:700 12px/1 'JetBrains Mono';letter-spacing:.24em;color:#7aa600}
+.sec h2{font:900 clamp(26px,3vw,40px)/1.2 Pretendard;letter-spacing:-.02em;margin-top:12px}
+.sec .lead{color:#585e52;font-size:15px;line-height:1.75;margin-top:12px;max-width:720px}
+.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.guide button{text-align:left;background:#fff;border:1px solid #e3e7dc;border-radius:16px;padding:18px;transition:.2s}
+.guide button:hover{border-color:var(--lime);transform:translateY(-3px);box-shadow:0 10px 26px rgba(80,110,0,.12)}
+.guide b{display:block;font:400 20px 'Archivo Black'}.guide i{font-style:normal;display:block;font:700 11px 'JetBrains Mono';color:#7aa600;margin-top:6px;letter-spacing:.05em}
+.guide span{display:block;font-size:13px;color:#555b50;margin-top:10px;line-height:1.55}
+.past{background:#fff}
+.pgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:32px}
+.pcard{border:1px solid #e3e7dc;border-radius:18px;padding:24px;background:#fbfcf9}
+.pcard h3{font:800 18px Pretendard}.pcard h3 small{display:block;font:700 11px 'JetBrains Mono';color:#7aa600;letter-spacing:.12em;margin-bottom:6px}
+.tl{margin-top:14px;display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:12px 14px;background:#fff;border-radius:12px;border:1px solid #edf0e8;font-size:14px}
+.tl div b{font-weight:800}.tl div i{font-style:normal;color:#7b8273;font:600 12px 'JetBrains Mono'}
+.blist{margin-top:14px;display:grid;gap:9px}
+.blist li{list-style:none;position:relative;padding-left:18px;font-size:14px;line-height:1.6;color:#3a3f35}
+.blist li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--lime)}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.ops div{background:#fff;border:1px solid #edf0e8;border-radius:14px;padding:14px}
+.ops b{display:block;font-size:14px}.ops span{display:block;font-size:12.5px;color:#666c60;margin-top:4px;line-height:1.5}
+/* counter */
+.counter{background:#16180f;color:#fff}
+.counter .k{color:var(--lime2)}
+.cgrid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start;margin-top:34px}
+.cgrid .lead{color:#c9cfbf}
+.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.cta a{padding:14px 22px;border-radius:99px;background:var(--lime);color:#111;font-weight:800;text-decoration:none}
+.cta a.g{background:transparent;border:1px solid #4d5540;color:#fff}
+.rcpt{background:#fffef8;color:#1b1d18;border-radius:6px;padding:26px 24px 30px;font:500 13px/1.55 'JetBrains Mono',monospace;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;transform:rotate(1.2deg)}
+.rcpt::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fffef8 50%,transparent 50%) 0 0/14px 10px repeat-x,linear-gradient(225deg,#fffef8 50%,transparent 50%) 0 0/14px 10px repeat-x}
+.rcpt h4{text-align:center;font:400 18px 'Archivo Black';letter-spacing:.06em}
+.rcpt .c{text-align:center;color:#666;font-size:11px}
+.rcpt hr{border:0;border-top:1px dashed #b9b9a8;margin:12px 0}
+.rcpt .row{display:flex;justify-content:space-between;gap:12px}
+.rcpt .row span:last-child{text-align:right;white-space:nowrap}
+.rcpt .tot{font-weight:700;font-size:15px}
+.rcpt .bar{height:38px;margin-top:14px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.rcpt .empty{color:#888;font-size:12px}
+footer{background:#0f110c;color:#9aa190;font-size:12px;line-height:1.7;padding:30px 0 40px}
+footer a{color:#c8ef3a}
+/* product detail modal */
+.pd{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:3vh 3vw;background:rgba(16,18,12,.55);backdrop-filter:blur(6px)}
+.pd.on{display:flex}
+.pd .box2{position:relative;width:min(1040px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:grid;grid-template-columns:1fr 1.05fr;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:translateY(24px) scale(.96);opacity:0}}
+.pd .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#f1f3ee;font-size:18px;z-index:2}
+.pd .gal{background:#f6f7f3;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pd .main{aspect-ratio:1;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pd .main img{max-width:88%;max-height:88%;object-fit:contain}
+.pd .main img.ph{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.pd .th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pd .th button{aspect-ratio:1;background:#fff;border-radius:10px;border:2px solid transparent;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pd .th button.on{border-color:var(--lime)}
+.pd .th img{max-width:86%;max-height:86%;object-fit:contain}
+.pd .th img.ph{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.pd .info{padding:34px 34px 30px}
+.pd .crumb{font:600 11.5px 'JetBrains Mono';color:#8a9180;letter-spacing:.04em}
+.pd .brand{display:inline-block;margin-top:14px;font:400 13px 'Archivo Black';letter-spacing:.06em;border-bottom:2px solid var(--lime)}
+.pd h3{font:900 26px/1.3 Pretendard;letter-spacing:-.02em;margin-top:8px}
+.pd .meta{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;margin-top:16px;font-size:13.5px}
+.pd .meta dt{color:#868d7c;font-weight:600}.pd .meta dd{font-weight:700}
+.pd .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pd .chips span{font:700 12px Pretendard;padding:6px 10px;border-radius:99px;background:#f0f5e3;color:#3f5a12}
+.pd .chips span.oy{background:var(--lime);color:#111}
+.pd h4{font:800 14px Pretendard;margin-top:22px;display:flex;align-items:center;gap:8px}
+.pd h4::before{content:'';width:4px;height:14px;background:var(--lime);border-radius:2px}
+.pd .more{margin-top:10px}
+.pd details{margin-top:16px;border-top:1px solid #eceee8;padding-top:12px}
+.pd summary{cursor:pointer;font:800 13.5px Pretendard;color:#3f5a12}
+.pd .act{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.pd .act button{padding:13px 18px;border-radius:12px;font-weight:800;font-size:14px;background:#f0f2ec}
+.pd .act button.buy{background:var(--ink);color:#fff;flex:1}
+.pd .act button.buy.done{background:#7aa600}
+.pd .note{font-size:11.5px;color:#9aa190;margin-top:14px;line-height:1.55}
+@media(max-width:900px){
+ .guide{grid-template-columns:repeat(2,1fr)}
+ .pgrid,.cgrid{grid-template-columns:1fr}
+ .ops{grid-template-columns:repeat(2,1fr)}
+ .pd .box2{grid-template-columns:1fr}
+ .pd .gal{padding:18px}.pd .main{aspect-ratio:4/3}
+ .pd .info{padding:22px}
+ .i-copy{max-width:88vw}
+ .i-top nav a:not(.on){display:none}
+ .tb nav a.hide-m{display:none}
+}
+@media(max-width:760px){
+ .swipe{display:block}
+ .i-copy{top:76px}
+ .i-copy p{display:none}
+}
+</style>
+</head>
+<body class="lock">
+
+<!-- ===== INTRO : storefront ===== -->
+<div id="intro">
+ <div class="stage" id="fst">
+  <img class="bg" src="front.jpg" alt="밤의 헬스&amp;뷰티 매장 외관과 유리 자동문">
+  <div class="ov inside"><img src="front.jpg" alt=""></div>
+  <div class="ov leaf l"><img src="front.jpg" alt=""></div>
+  <div class="ov leaf r"><img src="front.jpg" alt=""></div>
+  <div class="ov sign"><span>OLIVE</span><i class="o">JJK</i><span>YOUNG</span><small>SALES &amp; CHANNEL STORE · 장재권</small></div>
+  <button class="ov door-hit" id="door" aria-label="매장 문 열고 입장하기"></button>
+  <div class="ov enter">문을 눌러 <b>매장에 입장</b>하세요 ▶</div>
+ </div>
+ <div class="i-top"><a class="bn" href="./">JJK <b>STORE</b></a><nav><a href="../">V1 · JJK TV</a><a class="on" href="./">V2 · STORE</a><button id="skip">바로 매대로 →</button></nav></div>
+ <div class="i-copy"><div class="ey">JJK STORE · SALES STRATEGY 12Y 8M</div><h1>진열대 위의 모든 상품에는,<br>입점시킨 사람이 있습니다.</h1><p>올리브영 매대에 놓인 상품들. 그 상품을 채널에 올리고, 행사를 짜고, 매출로 만든 영업전략 12년 8개월 장재권의 매장입니다.</p></div>
+ <div class="flash"></div>
+</div>
+
+<!-- ===== STORE ===== -->
+<header class="tb"><a class="bn" href="#" id="toFront">JJK <b>STORE</b></a><nav><a class="hide-m" href="../">V1 · JJK TV</a><a class="on" href="#aisle">매대</a><a class="hide-m" href="#past">지난 진열</a><a href="#counter" class="cart" id="cartBtn">계산대<i id="cartN">0</i></a></nav></header>
+
+<section class="aisle" id="aisle">
+ <div class="sc" id="sc"><div id="shelf"><img class="bg" src="shelf.jpg" alt="흰색 진열대와 연두색 선반 라인"><div id="shelfOv"></div></div></div>
+ <div class="swipe">← 옆으로 밀어서 매대를 둘러보세요 →</div>
+</section>
+
+<section class="sec"><div class="w"><div class="k">STORE GUIDE · 매대 안내</div><h2>한 단에 한 회사, 네 개의 진열대</h2><p class="lead">맨 윗단부터 지금의 회사입니다. 상품을 누르면 상품 정보와 함께 그 상품을 어떤 채널에, 어떻게 팔았는지가 나옵니다.</p><div class="guide" id="guide"></div></div></section>
+
+<section class="sec past" id="past"><div class="w"><div class="k">PAST DISPLAY · 2013 – 2020</div><h2>지난 진열 이력</h2><p class="lead">지금 매대에 올라 있지 않은 브랜드들입니다. 화장품 제조사 브랜드 영업으로 시작해 H&amp;B·HYPER·Duty-free·홈쇼핑까지 채널을 넓혀 왔습니다.</p>
+ <div class="pgrid"><div class="pcard"><h3><small>BRAND SALES · 2013.06 – 2020.12</small>화장품 제조사 브랜드 영업</h3><div class="tl" id="tl"></div><ul class="blist" id="bl"></ul></div>
+ <div class="pcard"><h3><small>STORE SYSTEM · 2024 – 현재</small>매장 운영 시스템 · AI 활용 영업 업무 자동화</h3><p style="font-size:14px;color:#585e52;margin-top:8px;line-height:1.6">반복 업무는 자동화하고, 기획·제안·분석에 집중합니다.</p><div class="ops" id="ops"></div><ul class="blist" id="al"></ul></div></div></div></section>
+
+<section class="sec counter" id="counter"><div class="w"><div class="k">COUNTER · 계산대</div><h2>이 사람을 장바구니에 담으시겠어요?</h2>
+ <div class="cgrid"><div><p class="lead">매대에서 「장바구니 담기」를 누른 상품이 오른쪽 영수증에 찍힙니다. 결제는 메일 한 통이면 됩니다. 영업전략·채널 개척 관련 제안을 환영합니다.</p>
+  <div class="cta"><a id="pay" href="mailto:jangjk0000@naver.com?subject=%5BJJK%20STORE%5D%20%EC%A0%9C%EC%95%88%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4">결제하기 · 제안 보내기 ✉</a><a class="g" href="mailto:jangjk0000@naver.com">jangjk0000@naver.com</a><a class="g" href="../">V1 · JJK TV 보기</a></div></div>
+  <div class="rcpt" id="rcpt"></div></div></div></section>
+
+<footer><div class="w">© 장재권 · JJK STORE (포트폴리오 V2). 매장 외관·진열대 사진은 AI로 생성한 이미지이며 실제 매장이 아닙니다. 간판의 「OLIVE YOUNG」은 CJ올리브영의 상표로, 해당 채널 입점·영업 이력을 나타내기 위해 표시했으며 공식 사이트와 관련이 없습니다. 제품 사진과 수치는 장재권 포트폴리오 원본 자료 기준이며, 각 제품명·로고는 해당 브랜드의 상표입니다. · <a href="../">V1 · JJK TV 보기</a></div></footer>
+
+<div class="pd" id="pd"><div class="box2" id="pdb"></div></div>
+
+<script>
+var IW=1672,IH=941;
+var CO={
+ lav:{n:'LAV',full:'라브 (라이브오랄스)',yr:'2026.05 – 재직중',role:'부장/팀장 · 전략기획',cat:'ORAL CARE',row:0,
+  ch:['올리브영','올리브영 US','온라인','오프라인'],
+  pts:['온·오프라인 전체 유통 채널 신규 영업 전략 수립, 매출 관리, 사업 총괄','올리브영 단독 끝장세트·농축가글 10ml 등 신규 입점·육성, 구강용품 카테고리 1위 다수','올리브영 US 직거래 구조 결정, 6 SKU 파트너센트럴 등록, 2026.10 계약 체결'],
+  more:['채널별 가격·용량 책정과 기획 구성으로 채널 간 가격 충돌 없이 운영 및 커머스·마케팅 연계 영업 실행','올리브영 US(미국) 입점: CJ 올리브영 US헬스팀과 직거래 조건 협의 및 마진 검증, 미백치약·치아미백제 세트·칫솔 등 6 SKU 등록, 미국 물류센터 입고 일정 협의 (해외영업팀 협업)','[AI 활용 영업 업무 자동화] 채널별 매출·광고비 자동 집계, 올리브영 행사·쿠폰 사전 점검, 리뷰 응대, 메일·채널 모니터링']},
+ pullio:{n:'PULLIO',full:'풀리오 (인텐더 사업본부)',yr:'2024.09 – 2026.05',role:'부문장/팀장 · 영업전략',cat:'BEAUTY DEVICE',row:1,
+  ch:['올리브영','Duty-free','하이마트','공동구매','CJ 홈쇼핑','라이브 커머스','계룡대 PX'],
+  pts:['인텐더 온·오프라인 사업본부 총괄, 신규 거래선(H&B·HYPER·Duty-free·SSM) 영업','신규 거래선 Duty-free·하이마트 등 6 SKU 공급액 11억','공동구매·온라인 11 SKU 42억 · CJ 홈쇼핑 니들포텐샷 702 SET 매출 1.1억'],
+  more:['올리브영 GWP 기획, 혼바디 린모드샷·라이니슈·바디트리머·EMS V3 빅롤러 핑크/민트 에디션 운영 (바디케어·건강용품 카테고리 1위 다수) 및 빛클 코스메틱 신규 론칭','무신사 뷰티 오프라인·파마스퀘어·메가팜스·동래 메가약국 입점 및 Duty-free·하이마트 전시 재기획','신규 거래선: 에어부산·신세계·롯데·신라·현대 Duty-free shop, 하이마트, 편한가, 영풍문고·교보문고·전자랜드 전시 재기획 (6 SKU 공급액 11억)','공동구매·온라인 11 SKU 42억: 신규 공동구매 셀러 월 평균 공급액 매출 2,300만원, 쿠팡 로켓그로스 타임특가·골드박스 및 ROAS·CVR·CTR 분석 기반 운영','CJ 홈쇼핑 니들포텐샷 론칭 (2025.01.07 방송, 702 SET 매출 1.1억), 라이브 커머스 채널 발굴 (15 SKU 14억), 계룡대 PX 입점, 와몰(국군복지단) 운영']},
+ idpla:{n:'ID.PLA',full:'아이디플라코스메틱',yr:'2024.03 – 2024.09',role:'차장/사업부장 · 영업전략',cat:'SKIN CARE',row:2,
+  ch:['올리브영','롯데마트','롭스플러스','홈쇼핑 CJ·GS·H','공동구매'],
+  pts:['올리브영 신규 채널 발굴 및 포트폴리오 구조 정의 (페이스핏 플라스터 마스크 4+1 단독 기획 등)','롯데마트·롭스플러스 신규 채널 발굴, 매장 포맷별 기획 구성','홈쇼핑(CJ/GS/H) 운영·신제품 론칭, 홈쇼핑 부서 신규 프로세스 구축'],
+  more:['올리브영: 페이스핏 플라스터 마스크 (4+1) 단독 기획, EXO-V 리프팅 앰플+MTS 롤러 모공 홈케어 세트, 마이너스 밴드 V3, 리얼 애프터케어 엑소플러스 앰플, 프로리프팅 크림 론칭·입점','롯데마트·롭스플러스: 플라스터 마스크 3매, 마이너스 밴드 V3 3매 등 매장 포맷별 기획 구성','홈쇼핑(CJ/GS/H) 운영 및 신제품 론칭, 홈쇼핑 부서 신규 프로세스(자금·매출 예상 계획) 구축','IG·UT·라이브 공동구매 신규 채널 발굴 및 SKU 분리 영업, 데이터 기반 온라인 채널 전략 운영']},
+ medipeel:{n:'MEDIPEEL',full:'스킨이데아 (MEDIPEEL)',yr:'2020.12 – 2024.01',role:'과장/팀장 · 영업전략',cat:'CLEANSING',row:3,
+  ch:['올리브영','롭스플러스','코스트코','트레이더스','롯데마트','쿠팡','국군복지단'],
+  pts:['2023 마감 셀아웃+셀인 매출 200억 (H&B 9 SKU 70억 등)','올리브영·코스트코·트레이더스 등 담당 및 신규 채널 발굴','국군복지단 2022 정기 입찰 최종 합격, 2023 1 SKU 입금액 15억'],
+  more:['주력 라인: 레드락토 · 그린시카 · 비타 비건','2023 마감 셀아웃+셀인 매출 200억: H&B 9 SKU 70억, HYPER 5 SKU 12.7억, CVS 4 SKU 11억 (2023.07~12), SSM 3 SKU 10.8억','담당 채널: 올리브영·롭스플러스, 코스트코, 이마트 트레이더스, 롯데맥스, 이마트·에브리데이·이마트24, 롯데마트·롯데슈퍼, 홈플러스·익스프레스, 농협하나로, 세븐일레븐, 미니스톱 외 신규 채널 발굴','온라인·특판: 쿠팡(로켓), 마켓컬리, 현대이지웰, E-제너두 전략 영업 및 기업 특판 신규 영업','국군복지단 2022 정기 입찰 최종 합격 (입찰 서류, 입찰 가격·품목별 할인율 책정), 2023 1 SKU 입금액 15억']}
+};
+// products: [id, company, image, name, type(cut|box)]
+var PR=[
+ ['p2_1','lav','치아미백 세트','cut',3,1],['p2_2','lav','퓨어다이아 치아미백제','cut',2,.78],['p2_3','lav','PROJECT ORAONE 전동칫솔','cut',2,1],['p2_4','lav','키링 보틀 4컬러','cut',1,.8],
+ ['p3_1','pullio','페이스 케어 디바이스','box',2,.96],['p3_2','pullio','핸디 뷰티 디바이스','box',2,.96],['p3_3','pullio','노즈 케어 디바이스','box',2,.96],['p3_4','pullio','V라인 롤러','box',2,.96],
+ ['p4_1','idpla','페이스핏 플라스터 마스크','cut',1,.86],['p4_2','idpla','앰플 라인','box',2,.96],['p4_3','idpla','마이너스 밴드','box',2,.96],['p4_4','idpla','EXO-V 리프팅 앰플 홈케어 세트','box',2,.96],
+ ['p5_1','medipeel','콜라겐 클리어 (레드)','cut',4,1],['p5_2','medipeel','콜라겐 클리어 (그린)','cut',4,1],['p5_3','medipeel','블랙헤드 딥클렌징 오일','cut',4,1],['p5_4','medipeel','엑스트라 슈퍼9 피지클리너','cut',2,1]
+];
+// shelf geometry (image px): surface y, max product height, rail y
+var ROW=[{y:320,h:108,rail:337},{y:495,h:126,rail:509},{y:667,h:128,rail:680},{y:806,h:98,rail:818}];
+var X0=190,SW=338;
+function src(p){return p[3]==='cut'?'img/'+p[0]+'.png':'../img/'+p[0]+'.jpg'}
+function pc(v,t){return (v/t*100).toFixed(3)+'%'}
+// ===== build shelf =====
+var ov=document.getElementById('shelfOv'),h='';
+h+='<div class="ov hb"><div class="l">SALES STRATEGY<br>12Y 8M · SINCE 2013</div><div class="c"><b>JJK <em>PICK</em></b><span>장재권이 입점시키고 판매한 상품 진열대</span></div><div class="r">4 BRANDS<br>16 ITEMS</div></div>';
+PR.forEach(function(p,i){var c=CO[p[1]],r=ROW[c.row],k=i%4,x=X0+k*SW;
+ var one=p[3]==='cut'?'<img class="pi" style="max-width:'+(100/p[4]-1)+'%" src="'+src(p)+'" alt="'+p[2]+'">':'<div class="box"><s>'+c.n+'</s><img src="'+src(p)+'" alt="'+p[2]+'"><em>'+p[2]+'</em></div>',inner='<div class="fc" style="height:'+(p[5]*100)+'%">'+Array(p[4]+1).join(one)+'</div>';
+ h+='<button class="ov slot" data-p="'+i+'" style="left:'+pc(x+18,IW)+';width:'+pc(SW-36,IW)+';top:'+pc(r.y-r.h,IH)+';height:'+pc(r.h,IH)+';transition-delay:'+(c.row*.18+k*.08)+'s" aria-label="'+c.n+' '+p[2]+' 자세히 보기">'+inner+'</button>';
+ h+='<div class="ov tag" data-p="'+i+'" style="left:'+pc(x+SW/2,IW)+';top:'+pc(r.rail-2,IH)+'"><i></i><span>'+p[2]+'<small>'+c.n+' · '+c.yr.split(' – ')[0]+'</small></span><b>VIEW</b></div>'});
+['lav','pullio','idpla','medipeel'].forEach(function(id){var c=CO[id],r=ROW[c.row];h+='<div class="ov wob" data-co="'+id+'" style="left:'+pc(66,IW)+';top:'+pc(r.y-r.h+6,IH)+'"><div>'+c.n+'<small>'+c.yr+'</small></div></div>'});
+h+='<div class="ov hintpill" id="hp" style="left:'+pc(X0+SW/2,IW)+';top:'+pc(ROW[0].y-ROW[0].h-4,IH)+'">상품을 눌러 <b>경력 보기</b></div>';
+ov.innerHTML=h;
+// layout
+var shelf=document.getElementById('shelf'),sc=document.getElementById('sc'),fst=document.getElementById('fst'),intro=document.getElementById('intro');
+function layout(){var W=innerWidth,H=innerHeight,r=IW/IH;
+ // storefront: cover, keep doors centred
+ var sw,sh;if(W/H>r){sw=W;sh=W/r}else{sh=H;sw=H*r}if(W<760){sh=H*1.02;sw=sh*r}
+ var fx=838/IW,fy=600/IH,l=W/2-fx*sw,t=H/2-fy*sh+(W<760?H*.06:H*.04);l=Math.min(0,Math.max(W-sw,l));t=Math.min(0,Math.max(H-sh,t));
+ fst.style.cssText='width:'+sw+'px;height:'+sh+'px;left:'+l+'px;top:'+t+'px';fst.style.setProperty('--sf',Math.min(1,(W/sw)*.9/.48).toFixed(3));
+ // shelf
+ var aw,ah;if(W<760){ah=Math.min(H*.72,640);aw=ah*r}else{aw=Math.min(W,(H-60)*r*1.02);ah=aw/r}
+ shelf.style.width=aw+'px';shelf.style.height=ah+'px';
+ if(W<760&&!sc._s){sc._s=1;sc.scrollLeft=0}}
+layout();addEventListener('resize',layout);
+// ===== intro =====
+var entered=false;
+function stock(){setTimeout(function(){shelf.classList.add('stocked')},60);setTimeout(function(){var s=document.querySelector('.slot[data-p="0"]');s&&s.classList.add('hint')},1900)}
+function enter(fast){if(entered)return;entered=true;
+ if(fast){intro.classList.add('gone');document.body.classList.remove('lock');stock();return}
+ intro.classList.add('open');
+ setTimeout(function(){intro.classList.add('zoom')},650);
+ setTimeout(function(){intro.classList.add('white')},1650);
+ setTimeout(function(){intro.classList.add('gone');document.body.classList.remove('lock');scrollTo(0,0);stock()},2150)}
+document.getElementById('door').onclick=function(){enter(false)};
+document.getElementById('skip').onclick=function(){enter(true)};
+addEventListener('keydown',function(e){if(!entered&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enter(false)}});
+document.getElementById('toFront').onclick=function(e){e.preventDefault();closePd();entered=false;shelf.classList.remove('stocked');intro.className='';document.body.classList.add('lock')};
+if(location.hash==='#store'||location.hash==='#counter'||location.hash==='#past'){enter(true)}
+// ===== guide / past / receipt =====
+document.getElementById('guide').innerHTML=['lav','pullio','idpla','medipeel'].map(function(id,i){var c=CO[id];return '<button data-co="'+id+'"><b>'+(i+1)+'단 · '+c.n+'</b><i>'+c.yr+' · '+c.cat+'</i><span>'+c.full+'<br>'+c.role+'</span></button>'}).join('');
+document.getElementById('tl').innerHTML=[['그린코스','2019.02 – 2020.12','브랜드영업 대리/팀장'],['엘리샤코이','2018.03 – 2018.12','국내영업 과장/그룹장'],['엘씨엠싸이언스','2013.06 – 2017.03','세일즈 대리/팀장']].map(function(b){return '<div><b>'+b[0]+'</b><span><i>'+b[1]+'</i><br>'+b[2]+'</span></div>'}).join('');
+document.getElementById('bl').innerHTML=['자사 브랜드 오프라인 매장·기업 특판 영업, 2020 마감 34억','2021 국군복지단 정기 입찰 최종 합격 · 10개월 마감 37억','다이소 신규 영업, 이마트 몰리스·펫마트·BOOTS·삐에로 등 H&B·백화점, 동화 Duty-free shop·Tax refund shop 영업','올리브영·롭스 전략 영업: 모이스트 업 수분크림 200g, 모어프레쉬 샴푸 용량별 패키지 기획 구성','올리브영·왓슨스·농협하나로·홈플러스·갤러리아·동화 Duty-free shop 영업 및 대리점(잠실·동대구·부산) 신규 설립','중국(톈진·광둥·상하이)·키르기스스탄 신규 바이어 발굴, 브랜드 론칭 계약 체결 (연간 700억 규모)'].map(function(t){return '<li>'+t+'</li>'}).join('');
+document.getElementById('ops').innerHTML=[['데이터 취합','매출·광고비 자동 집계'],['프로모션','행사·쿠폰 사전 점검'],['리뷰 응대','가이드라인 기반 답글'],['모니터링','메일·채널 회신 점검']].map(function(o){return '<div><b>'+o[0]+'</b><span>'+o[1]+'</span></div>'}).join('');
+document.getElementById('al').innerHTML=['채널별 매출·광고비 시트와 국내영업 총매출 자동 집계, 월별·채널별 실적 보고','올리브영 행사 등록 전 기간 중복·이전 값 대조, 상품쿠폰·장바구니쿠폰 등록, 올영세일 추가쿠폰 신청, 납품확인서(발주) 점검 효율화','스마트스토어 리뷰 답글 가이드라인 운영, 불만·저평점 건은 초안과 사유만 보고','공동구매·B2B 업체 컨택·시딩 업무 자동화 및 전채널 현황 관리'].map(function(t){return '<li>'+t+'</li>'}).join('');
+var cart=[];
+function receipt(){var d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+ var items=cart.length?cart.map(function(i){var p=PR[i];return '<div class="row"><span>'+p[2]+'</span><span>'+CO[p[1]].n+'</span></div>'}).join(''):'<div class="empty">아직 담은 상품이 없습니다. 매대에서 「장바구니 담기」를 눌러 보세요.</div>';
+ document.getElementById('rcpt').innerHTML='<h4>JJK STORE</h4><div class="c">SALES &amp; CHANNEL STORE · '+ds+'</div><hr>'+items+'<hr>'+
+ '<div class="row"><span>국내 영업 경력</span><span>12년 8개월</span></div><div class="row"><span>2023 스킨이데아 마감 매출<br>(셀아웃+셀인)</span><span>200억</span></div><div class="row"><span>2025 인텐더 사업본부<br>H&amp;B 마감 매출 (셀인)</span><span>36억</span></div><div class="row"><span>국군복지단 정기 입찰<br>최종 합격 (2021, 2022)</span><span>2회</span></div><hr>'+
+ '<div class="row tot"><span>담당자</span><span>장재권</span></div><div class="row"><span>결제 수단</span><span>제안 메일</span></div><div class="row"><span>교환·환불</span><span>불가 (이미 검증됨)</span></div><div class="bar"></div><div class="c" style="margin-top:6px">jangjk0000@naver.com</div>'}
+receipt();
+// ===== product detail =====
+var pd=document.getElementById('pd'),pdb=document.getElementById('pdb'),curP=-1;
+function openPd(i,keepScroll){var p=PR[i],c=CO[p[1]],sib=PR.map(function(q,j){return [q,j]}).filter(function(x){return x[0][1]===p[1]});curP=i;
+ var img=function(q){return '<img class="'+(q[3]==='box'?'ph':'')+'" src="'+src(q)+'" alt="'+q[2]+'">'};
+ pdb.innerHTML='<button class="x" data-x aria-label="닫기">✕</button><div class="gal"><div class="main">'+img(p)+'</div><div class="th">'+sib.map(function(x){return '<button data-p="'+x[1]+'" class="'+(x[1]===i?'on':'')+'" aria-label="'+x[0][2]+'">'+img(x[0])+'</button>'}).join('')+'</div></div>'+
+  '<div class="info"><div class="crumb">JJK STORE › '+(c.row+1)+'단 '+c.cat+' › '+c.n+'</div><div class="brand">'+c.n+'</div><h3>'+p[2]+'</h3>'+
+  '<dl class="meta"><dt>판매한 사람</dt><dd>장재권 · '+c.role+'</dd><dt>회사</dt><dd>'+c.full+'</dd><dt>판매 기간</dt><dd>'+c.yr+'</dd></dl>'+
+  '<div class="chips">'+c.ch.map(function(x){return '<span class="'+(x.indexOf('올리브영')===0?'oy':'')+'">'+x+'</span>'}).join('')+'</div>'+
+  '<h4>이 매대에서 한 일</h4><ul class="blist">'+c.pts.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+  '<details><summary>상세 경력 더보기</summary><ul class="blist more">'+c.more.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></details>'+
+  '<div class="act"><button class="buy'+(cart.indexOf(i)>=0?' done':'')+'" data-buy="'+i+'">'+(cart.indexOf(i)>=0?'✓ 장바구니에 담김':'장바구니 담기')+'</button><button data-next="1">다음 상품 →</button><button data-go="counter">계산대로</button></div>'+
+  '<p class="note">상품 사진·수치는 장재권 포트폴리오 원본 자료 기준입니다.</p></div>';
+ pd.classList.add('on');document.body.classList.add('lock');if(!keepScroll)pdb.scrollTop=0}
+function closePd(){pd.classList.remove('on');if(entered)document.body.classList.remove('lock')}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var s=t.closest('.slot,.tag');if(s){document.querySelectorAll('.slot.hint').forEach(function(x){x.classList.remove('hint')});var hp=document.getElementById('hp');hp&&hp.remove();openPd(+s.dataset.p);return}
+ var th=t.closest('.th [data-p]');if(th){openPd(+th.dataset.p,true);return}
+ var co=t.closest('[data-co]');if(co){var j=PR.findIndex(function(p){return p[1]===co.dataset.co});openPd(j);return}
+ if(t.closest('[data-x]')||t===pd){closePd();return}
+ var b=t.closest('[data-buy]');if(b){var i=+b.dataset.buy;if(cart.indexOf(i)<0){cart.push(i);document.getElementById('cartN').textContent=cart.length;var cb=document.getElementById('cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');receipt()}b.classList.add('done');b.textContent='✓ 장바구니에 담김';return}
+ if(t.closest('[data-next]')){openPd((curP+1)%PR.length);return}
+ var g=t.closest('[data-go]');if(g){closePd();document.getElementById(g.dataset.go).scrollIntoView();return}
+});
+addEventListener('keydown',function(e){if(e.key==='Escape')closePd();if(pd.classList.contains('on')&&e.key==='ArrowRight')openPd((curP+1)%PR.length);if(pd.classList.contains('on')&&e.key==='ArrowLeft')openPd((curP+PR.length-1)%PR.length)});
+</script>
+</body>
+</html>
