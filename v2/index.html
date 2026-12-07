@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>장재권 · 영업전략 포트폴리오 V2 — JJK STORE</title>
-<meta name="description" content="좋은 상품을, 팔리는 자리에 올립니다. 올리브영·H&B·홈쇼핑·Duty-free까지 영업전략 12년 8개월 장재권의 매장.">
+<meta name="description" content="좋은 상품을, 팔리는 자리에 올립니다. 올리브영·H&B·홈쇼핑·Duty-free까지 국내 영업 경력 12년 이상, 장재권의 매장.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -217,7 +217,7 @@ footer a{color:#c8ef3a}
   <div class="ov enter">문을 눌러 <b>매장에 입장</b>하세요 ▶</div>
  </div>
  <div class="i-top"><a class="bn" href="./">JJK <b>STORE</b></a><nav><a href="../">V1 · JJK TV</a><a class="on" href="./">V2 · STORE</a><button id="skip">바로 매대로 →</button></nav></div>
- <div class="i-copy"><div class="ey">JJK STORE · SALES STRATEGY 12Y 8M</div><h1>좋은 상품을,<br>팔리는 자리에 올립니다.</h1><p>올리브영부터 홈쇼핑·면세점까지, 12년 8개월 동안 상품을 입점시키고 매출로 키워 왔습니다. 문을 열고 들어와 매대를 둘러보세요.</p></div>
+ <div class="i-copy"><div class="ey">JJK STORE · SALES STRATEGY · 12+ YEARS</div><h1>좋은 상품을,<br>팔리는 자리에 올립니다.</h1><p>올리브영부터 홈쇼핑·면세점까지, 12년 넘게 상품을 입점시키고 매출로 키워 왔습니다. 문을 열고 들어와 매대를 둘러보세요.</p></div>
  <div class="flash"></div>
 </div>
 
@@ -278,7 +278,7 @@ function src(p){return p[3]==='cut'?'img/'+p[0]+'.png':'../img/'+p[0]+'.jpg'}
 function pc(v,t){return (v/t*100).toFixed(3)+'%'}
 // ===== build shelf =====
 var ov=document.getElementById('shelfOv'),h='';
-h+='<div class="ov hb"><div class="l">SALES STRATEGY<br>12Y 8M · SINCE 2013</div><div class="c"><b>JJK <em>PICK</em></b><span>장재권이 직접 입점시키고 판매한 상품들</span></div><div class="r">4 BRANDS<br>16 ITEMS</div></div>';
+h+='<div class="ov hb"><div class="l">SALES STRATEGY<br>12+ YEARS · SINCE 2013</div><div class="c"><b>JJK <em>PICK</em></b><span>장재권이 직접 입점시키고 판매한 상품들</span></div><div class="r">4 BRANDS<br>16 ITEMS</div></div>';
 PR.forEach(function(p,i){var c=CO[p[1]],r=ROW[c.row],k=i%4,x=X0+k*SW;
  var one=p[3]==='cut'?'<img class="pi" style="max-width:'+(100/p[4]-1)+'%" src="'+src(p)+'" alt="'+p[2]+'">':'<div class="box"><s>'+c.n+'</s><img src="'+src(p)+'" alt="'+p[2]+'"><em>'+p[2]+'</em></div>',inner='<div class="fc" style="height:'+(p[5]*100)+'%">'+Array(p[4]+1).join(one)+'</div>';
  h+='<button class="ov slot" data-p="'+i+'" style="left:'+pc(x+18,IW)+';width:'+pc(SW-36,IW)+';top:'+pc(r.y-r.h,IH)+';height:'+pc(r.h,IH)+';transition-delay:'+(c.row*.18+k*.08)+'s" aria-label="'+c.n+' '+p[2]+' 자세히 보기">'+inner+'</button>';
@@ -322,7 +322,7 @@ var cart=[];
 function receipt(){var d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
  var items=cart.length?cart.map(function(i){var p=PR[i];return '<div class="row"><span>'+p[2]+'</span><span>'+CO[p[1]].n+'</span></div>'}).join(''):'<div class="empty">아직 담은 상품이 없습니다. 매대에서 「장바구니 담기」를 눌러 보세요.</div>';
  document.getElementById('rcpt').innerHTML='<h4>JJK STORE</h4><div class="c">SALES &amp; CHANNEL STORE · '+ds+'</div><hr>'+items+'<hr>'+
- '<div class="row"><span>국내 영업 경력</span><span>12년 8개월</span></div><div class="row"><span>2023 스킨이데아 마감 매출<br>(셀아웃+셀인)</span><span>200억</span></div><div class="row"><span>2025 인텐더 사업본부<br>H&amp;B 마감 매출 (셀인)</span><span>36억</span></div><div class="row"><span>국군복지단 정기 입찰<br>최종 합격 (2021, 2022)</span><span>2회</span></div><hr>'+
+ '<div class="row"><span>국내 영업 경력</span><span>12년 이상</span></div><div class="row"><span>2023 스킨이데아 마감 매출<br>(셀아웃+셀인)</span><span>200억</span></div><div class="row"><span>2025 인텐더 사업본부<br>H&amp;B 마감 매출 (셀인)</span><span>36억</span></div><div class="row"><span>국군복지단 정기 입찰<br>최종 합격 (2021, 2022)</span><span>2회</span></div><hr>'+
  '<div class="row tot"><span>담당자</span><span>장재권</span></div><div class="row"><span>결제 수단</span><span>제안 메일</span></div><div class="row"><span>교환·환불</span><span>불가 (이미 검증됨)</span></div><div class="bar"></div><div class="c" style="margin-top:6px">jangjk0000@naver.com</div>'}
 receipt();
 // ===== product detail =====
